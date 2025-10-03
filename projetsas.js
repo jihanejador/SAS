@@ -1,9 +1,6 @@
 const prompt=require("prompt-sync")();
 
-
-let livers=[{ISBN:22,titre:"Les Bases de la physique",auteur:" Kurt Baker",annee:2021,disponible:true}
-
-];
+let livers=[{}];
 let abonnes=[{}];
 let emprunts=[{}];
 //fonction de le menu
@@ -14,69 +11,66 @@ function menu(){
 }
 //1introduire un livre
 function introduire(){
-    livers.ISBN
-    livers.titre
-    livers.auteur
-    livers.annee
-    livers.disponible
+    livers.ISBN=prompt("entrez un isbn: "),
+    livers.titre=prompt("entrez un titre :"),
+    livers.auteur=prompt("entrezle nom de lauteur : "),
+    livers.annee=prompt("enrez lannee de publication : "),
+    livers.disponible=true;
     return livers;
 }//introduire();
 
 //2ajouter plusieur livres
 function ajouter(){
-    
-   ISBN=prompt("entrez un ISBN : ");
+    ISBN=prompt("entrez un ISBN : ");
    titre=prompt("entrer un titre de livre : ");
    auteur=prompt("entrez le nom de lauteur : ");
    annee=prompt("entrez le anne de puplication : ");
-   disponible=prompt("oui/non");
+   disponible=prompt("oui/non : ");
    livers.push({ISBN,titre,auteur,annee,disponible:true});
-   return livers;
-    
+   return livers;  
 }//ajouter();
 //console.log(livers);
 
 
 //3 operations sur les liver
-function operations(){
    //afficher tous les livres
-   function affichage(){
+  function affichage (){
    for(let i of livers){
     console.log(i);
-   } }//affichage();
+   }}
    
    //trier les livres par titre
-   function titrepartitre(){
+  function trierpartitre(){
    console.log("1. Par titre (ascendant)");
     console.log("2. Par titre (descendant)");
     let choix = prompt("Choix : ");
-    let livresTries=[...livers];
+    let livresTries=[...livers];  
      if (choix == "1") {
-    livresTries.sort((a, b) => a.titre.localeCompare(b.titre));
+    livresTries.sort((a, b) => (a.titre).localeCompare(b.titre));
     } else if (choix == "2") {
-    livresTries.sort((a, b) => b.titre.localeCompare(a.titre));}
-    return livers;
+    livresTries.sort((a, b) => (b.titre).localeCompare(a.titre));}
+    return livresTries;
 
-}//titrepartitre();
+}
 
    
    //trier les livres par annee
-   function trierparannee(){
-     console.log("1. Par titre (ascendant)");
-    console.log("2. Par titre (descendant)");
+function trierparannee(){
+     console.log("1. Par annee (ascendant)");
+    console.log("2. Par annee (descendant)");
     let choix = prompt("Choix : ");
-    let livresanne=[...annee];
+    let livresanne=[...livers];
      if (choix == "1") {
     livresanne.sort((a, b) => a.annee - b.annee);
     } else if (choix == "2") {
     livresanne.sort((a, b) => b.annee - a.annee);}
-    return livers;
-}//trierparannee();
+    return livresanne;
+    }
 
 
    
    //afficher uniquement les livres disponible
-   function affichageuniquement(){
+  function uniquement(){
        console.log("disponibles");
        
        for (let i = 0; i < livers.length; i++) {
@@ -89,43 +83,43 @@ function operations(){
    
     
    }
-//affichageuniquement();
+
    //rechercher un livre par isbn
-   function recherch(){
-   let b=prompt("entres le ISBN de le livre qui cherche : ")
+ function recherch() {
+   let b=+prompt("entres le ISBN de le livre qui cherche : ")
    
        for (let i = 0; i < livers.length; i++) {
         if(livers[i].ISBN==b){
             console.log(livers[i]);
   }}
    
-}//recherch();
 }
+
 //operations();
 
 //4 gestion des abonnes
-function gestion(){
+
     //ajouter un abonne (ID,nom,prenom,email)
-    function ajoutabonne(){
-        abonnes.ID=prompt("entrer un ID : "),
+  function ajoutabonn() {
+        abonnes.ID=+prompt("entrer un ID : "),
         abonnes.nom=prompt("entrer un nom : "),
         abonnes.prenom=prompt("entrez le prenom : "),
         abonnes.email=prompt("entrez un email : ");
-        return abonnes;}ajoutabonne();
-    
+        return abonnes;
+     }
 
     //afficher tous les abonnes
-    function affichageabonn(){
-        for(let i of abonnes){
-       console.log(i);}
-    }
-   affichageabonn();
+    function afichage(){
+       for(let i of abonnes){
+            console.log(i);}}
    
-   
-}//gestion();
+    
+
 
 //5 gestion des emprunts
 function gestionemprunts(){
+    console.log("enregistre un emprunts");
+    
     //enregistrer un emprunt
 }let choix
 do{
@@ -147,25 +141,22 @@ menu();
      break;
      case ("3") :
         
-        operations(
-            affichage(),
-            titrepartitre(),
-            trierparannee(),
-            affichageuniquement(),
-            recherch(),
-        );
+        affichage();
+        trierpartitre();
+        trierparannee();
+        uniquement();
+        recherch();
         
        
      break;
      case ("4"):
-       
-        gestion();
-     
+       ajoutabonn();
+      afichage();
        
     break;
      case ("5"):
         
-        gestionemprunts();
+    gestionemprunts();
         
        
      break;
